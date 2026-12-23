@@ -129,12 +129,10 @@ namespace Tools.VinaCad.Action.Actions
             spacing = _lastSpacing;
 
             PromptDistanceOptions options = new PromptDistanceOptions(
-                "\n" + Lang.CLG_UI_NhapKhoangCachGiuaCacCanh)
+                $"\n{Lang.CLG_UI_NhapKhoangCachGiuaCacCanh.TrimEnd(' ', ':')} <{_lastSpacing:0.##}>")
             {
                 BasePoint = startUcs,
                 UseBasePoint = true,
-                DefaultValue = _lastSpacing,
-                UseDefaultValue = true,
                 AllowNone = true,
                 AllowZero = false,
                 AllowNegative = false
@@ -159,13 +157,12 @@ namespace Tools.VinaCad.Action.Actions
         {
             rotation = _lastRotation;
 
-            PromptAngleOptions options = new PromptAngleOptions("\n" + Lang.CLG_UI_NhapGocQuay)
+            PromptAngleOptions options = new PromptAngleOptions(
+                $"\n{Lang.CLG_UI_NhapGocQuay.TrimEnd(' ', ':')} <{_lastRotation * 180.0 / Math.PI:0.##}>")
             {
                 BasePoint = basePoint,
                 UseBasePoint = true,
                 UseDashedLine = true,
-                DefaultValue = _lastRotation,
-                UseDefaultValue = true,
                 AllowNone = true
             };
 
@@ -191,6 +188,7 @@ namespace Tools.VinaCad.Action.Actions
             };
             options.Keywords.Default = Lang.CLG_UI_Khong;
 
+            DuctHelper.ReleaseMouse();
             PromptResult res = _ed.GetKeywords(options);
 
             return res.Status == PromptStatus.OK

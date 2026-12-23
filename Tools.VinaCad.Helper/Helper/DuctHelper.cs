@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.InteropServices;
 using Teigha.DatabaseServices;
 using Teigha.Geometry;
 using Tools.VinaCad.Modeling;
@@ -9,6 +10,36 @@ namespace Tools.VinaCad.Helper.Helper
     public static class DuctHelper
     {
         private const double ZeroTolerance = 1e-9;
+
+        private static class NativeMouse
+        {
+            [DllImport("user32.dll")] public static extern IntPtr GetCapture();
+            [DllImport("user32.dll")] public static extern bool ReleaseCapture();
+            [DllImport("user32.dll")] public static extern IntPtr SetFocus(IntPtr hWnd);
+            [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+
+            public const uint WM_LBUTTONUP = 0x0202;
+        }
+
+        /// <summary>
+        /// Nha mouse capture con sot sau thao tac click de menu keyword nhan chuot binh thuong.
+        /// </summary>
+        public static void ReleaseMouse()
+        {
+            for (int i = 0; i < 5; i++)
+            {
+                IntPtr cap = NativeMouse.GetCapture();
+                if (cap == IntPtr.Zero)
+                    break;
+
+                NativeMouse.PostMessage(cap, NativeMouse.WM_LBUTTONUP, IntPtr.Zero, IntPtr.Zero);
+                NativeMouse.ReleaseCapture();
+            }
+
+            IntPtr main = System.Diagnostics.Process.GetCurrentProcess().MainWindowHandle;
+            if (main != IntPtr.Zero)
+                NativeMouse.SetFocus(main);
+        }
 
         /// <summary>
         /// Tra ve huong don vi trong mat phang XY. Khi Ortho bat, huong duoc ep ve truc gan nhat.

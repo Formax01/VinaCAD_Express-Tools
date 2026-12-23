@@ -222,6 +222,7 @@ namespace Tools.VinaCad.Action.Actions
         private bool TryGetIsLeft(out bool isLeft)
         {
             isLeft = true;
+            DuctHelper.ReleaseMouse();
 
             PromptKeywordOptions options =
                 new PromptKeywordOptions("")

@@ -91,15 +91,21 @@ namespace Tools.VinaCad.Action.Actions
         // Nhập khoảng cách L, mặc định là giá trị lần trước
         private bool TryGetL(out double l)
         {
-            PromptDistanceOptions options = new PromptDistanceOptions(Lang.LIL_UI_NhapKhoangCachL)
+            PromptDistanceOptions options = new PromptDistanceOptions(
+                $"{Lang.LIL_UI_NhapKhoangCachL.TrimEnd(' ', ':')} <{_lastL:0.##}>")
             {
                 AllowNegative = false,
                 AllowZero = false,
-                DefaultValue = _lastL,
-                UseDefaultValue = true
+                AllowNone = true
             };
 
             PromptDoubleResult result = _ed.GetDistance(options);
+            if (result.Status == PromptStatus.None)
+            {
+                l = _lastL;
+                return true;
+            }
+
             if (result.Status != PromptStatus.OK)
             {
                 l = 0;

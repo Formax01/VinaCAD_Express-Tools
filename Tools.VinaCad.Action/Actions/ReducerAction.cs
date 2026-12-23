@@ -218,6 +218,7 @@ namespace Tools.VinaCad.Action.Actions
         private bool TryGetSide(out ReducerSide side)
         {
             side = ReducerSide.Center;
+            DuctHelper.ReleaseMouse();
 
             PromptKeywordOptions options = new PromptKeywordOptions(Lang.B2_UI_ChonChieu)
             {

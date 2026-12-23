@@ -140,15 +140,18 @@ namespace Tools.VinaCad.Action.Actions
             value = defaultValue;
 
             PromptDoubleOptions options =
-                new PromptDoubleOptions(message)
+                new PromptDoubleOptions(
+                    $"{message.TrimEnd(' ', ':')} <{defaultValue:0.##}>")
                 {
-                    DefaultValue = defaultValue,
-                    UseDefaultValue = true,
                     AllowNegative = false,
-                    AllowZero = false
+                    AllowZero = false,
+                    AllowNone = true
                 };
 
             PromptDoubleResult result = _ed.GetDouble(options);
+
+            if (result.Status == PromptStatus.None)
+                return true;
 
             if (result.Status != PromptStatus.OK)
                 return false;

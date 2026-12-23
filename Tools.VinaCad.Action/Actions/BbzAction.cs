@@ -159,6 +159,8 @@ namespace Tools.VinaCad.Action.Actions
 
         private bool TryGetSide(out string side)
         {
+            DuctHelper.ReleaseMouse();
+
             PromptKeywordOptions options =
                 new PromptKeywordOptions(
                     Lang.BBZ_UI_ChonPhiaLuon, $"{Lang.BB2_UI_Trai} {Lang.BB2_UI_PHAI}")
@@ -192,8 +194,12 @@ namespace Tools.VinaCad.Action.Actions
         {
             value = 0;
 
+            string prompt = defaultValue.HasValue
+                ? $"{message.TrimEnd(' ', ':')} <{defaultValue.Value:0.##}>"
+                : message;
+
             PromptDistanceOptions options =
-                new PromptDistanceOptions(message)
+                new PromptDistanceOptions(prompt)
                 {
                     AllowNegative = false,
                     AllowZero = false,
@@ -202,11 +208,7 @@ namespace Tools.VinaCad.Action.Actions
                 };
 
             if (defaultValue.HasValue)
-            {
                 options.AllowNone = true;
-                options.DefaultValue = defaultValue.Value;
-                options.UseDefaultValue = true;
-            }
 
             PromptDoubleResult result = _ed.GetDistance(options);
 

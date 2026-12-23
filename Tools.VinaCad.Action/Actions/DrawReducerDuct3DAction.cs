@@ -101,15 +101,18 @@ namespace Tools.VinaCad.Action.Actions
 
         private bool GetPositive(string message, ref double value)
         {
-            PromptDoubleOptions options = new PromptDoubleOptions(message)
+            PromptDoubleOptions options = new PromptDoubleOptions(
+                $"{message.TrimEnd(' ', ':')} <{value:0.##}>")
             {
                 AllowNegative = false,
                 AllowZero = false,
-                DefaultValue = value,
-                UseDefaultValue = true
+                AllowNone = true
             };
 
             PromptDoubleResult result = _ed.GetDouble(options);
+            if (result.Status == PromptStatus.None)
+                return true;
+
             if (result.Status != PromptStatus.OK)
                 return false;
 
@@ -128,6 +131,7 @@ namespace Tools.VinaCad.Action.Actions
                 ? current
                 : globalNames[0];
 
+            DuctHelper.ReleaseMouse();
             PromptResult result = _ed.GetKeywords(options);
             if (result.Status != PromptStatus.OK)
                 return false;
