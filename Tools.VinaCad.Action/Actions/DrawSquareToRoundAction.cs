@@ -252,15 +252,13 @@ namespace Tools.VinaCad.Action.Actions
 
             PromptDistanceOptions options =
                 new PromptDistanceOptions(
-                    Lang.B4_UI_NhapChieuDaiL)
+                    $"{Lang.B4_UI_NhapChieuDaiL.TrimEnd(' ', ':')} <{autoL:0.##}>")
                 {
                     BasePoint = model.StartPoint,
                     UseBasePoint = true,
                     AllowNegative = false,
                     AllowZero = false,
-                    AllowNone = true,
-                    DefaultValue = autoL,
-                    UseDefaultValue = true
+                    AllowNone = true
                 };
 
             PromptDoubleResult result = _ed.GetDistance(options);

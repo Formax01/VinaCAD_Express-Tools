@@ -110,15 +110,14 @@ namespace Tools.VinaCad.Action.Actions
             double autoBase = ShoeHelper.GetAutoBase(model.Height, model.SmallSide);
             baseSide = autoBase;
 
-            PromptDistanceOptions options = new PromptDistanceOptions(Lang.B3_UI_NhapCanhDay)
+            PromptDistanceOptions options = new PromptDistanceOptions(
+                $"{Lang.B3_UI_NhapCanhDay.TrimEnd(' ', ':')} <{autoBase:0.##}>")
             {
                 BasePoint = model.StartPoint,
                 UseBasePoint = true,
                 AllowNegative = false,
                 AllowZero = false,
-                AllowNone = true,
-                DefaultValue = autoBase,
-                UseDefaultValue = true
+                AllowNone = true
             };
 
             PromptDoubleResult result = _ed.GetDistance(options);
@@ -137,6 +136,7 @@ namespace Tools.VinaCad.Action.Actions
         private bool TryGetMirror(out bool mirror)
         {
             mirror = false;
+            DuctHelper.ReleaseMouse();
 
             PromptKeywordOptions options = new PromptKeywordOptions("")
             {

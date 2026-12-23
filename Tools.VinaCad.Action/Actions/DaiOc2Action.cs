@@ -76,15 +76,21 @@ namespace Tools.VinaCad.Action.Actions
         private bool TryGetLength(out double length)
         {
             PromptDoubleOptions options =
-                new PromptDoubleOptions(Lang.DAIOC2_UI_NhapL)
+                new PromptDoubleOptions(
+                    $"{Lang.DAIOC2_UI_NhapL.TrimEnd(' ', ':')} <500>")
                 {
                     AllowNegative = false,
                     AllowZero = false,
-                    DefaultValue = 500,
-                    UseDefaultValue = true
+                    AllowNone = true
                 };
 
             PromptDoubleResult result = _ed.GetDouble(options);
+
+            if (result.Status == PromptStatus.None)
+            {
+                length = 500;
+                return true;
+            }
 
             if (result.Status != PromptStatus.OK)
             {

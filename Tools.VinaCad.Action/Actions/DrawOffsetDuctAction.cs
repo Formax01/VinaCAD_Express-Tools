@@ -249,15 +249,13 @@ namespace Tools.VinaCad.Action.Actions
 
             PromptDistanceOptions options =
                 new PromptDistanceOptions(
-                    Lang.BZ2_UI_NhapChieuRongOngGioThu2)
+                    $"{Lang.BZ2_UI_NhapChieuRongOngGioThu2.TrimEnd(' ', ':')} <{model.Width1:0.##}>")
                 {
                     BasePoint = model.StartPoint,
                     UseBasePoint = true,
                     AllowNegative = false,
                     AllowZero = false,
-                    AllowNone = true,
-                    DefaultValue = model.Width1,
-                    UseDefaultValue = true
+                    AllowNone = true
                 };
 
             PromptDoubleResult result = _ed.GetDistance(options);
@@ -276,6 +274,7 @@ namespace Tools.VinaCad.Action.Actions
         private bool TryGetIsLeft(out bool isLeft)
         {
             isLeft = true;
+            DuctHelper.ReleaseMouse();
 
             PromptKeywordOptions options =
                 new PromptKeywordOptions("")
